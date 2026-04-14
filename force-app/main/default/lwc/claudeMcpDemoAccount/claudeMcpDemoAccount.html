@@ -1,0 +1,116 @@
+<template>
+    <lightning-card title="Accounts" icon-name="standard:account">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+
+            <!-- Loading Spinner -->
+            <template lwc:if={isLoading}>
+                <div class="spinner-container">
+                    <lightning-spinner alternative-text="Loading accounts..." size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <!-- Account List -->
+            <template lwc:if={hasAccounts}>
+                <div class="account-list">
+                    <template for:each={accounts} for:item="account">
+                        <div key={account.Id} class="account-item">
+
+                            <!-- Account Row -->
+                            <div class="account-row" data-id={account.Id} onclick={handleAccountClick}>
+                                <div class="account-info">
+                                    <span class="account-avatar">
+                                        <lightning-icon icon-name="standard:account" size="small"></lightning-icon>
+                                    </span>
+                                    <div class="account-details">
+                                        <span class="account-name">{account.Name}</span>
+                                        <span class="account-sub">{account.Industry} &bull; {account.BillingCity}</span>
+                                    </div>
+                                </div>
+                                <div class="account-actions">
+                                    <span class="contact-count">{account.contactCount} Contacts</span>
+                                    <lightning-icon icon-name={account.chevronIcon} size="x-small" class="chevron-icon"></lightning-icon>
+                                </div>
+                            </div>
+
+                            <!-- Contacts Panel -->
+                            <template lwc:if={account.isExpanded}>
+                                <div class="contact-panel">
+                                    <template lwc:if={account.hasContacts}>
+                                        <div class="contact-panel-header">
+                                            <lightning-icon icon-name="standard:contact" size="x-small"></lightning-icon>
+                                            <span class="contact-panel-title">Contacts</span>
+                                        </div>
+                                        <template for:each={account.Contacts} for:item="contact">
+                                            <div key={contact.Id} class="contact-row">
+                                                <div class="contact-avatar">
+                                                    <lightning-icon icon-name="standard:contact" size="x-small"></lightning-icon>
+                                                </div>
+                                                <div class="contact-info">
+                                                    <span class="contact-name">{contact.Name}</span>
+                                                    <span class="contact-meta">
+                                                        <template lwc:if={contact.Title}>
+                                                            {contact.Title}
+                                                        </template>
+                                                        <template lwc:if={contact.Email}>
+                                                            &nbsp;&bull;&nbsp;{contact.Email}
+                                                        </template>
+                                                    </span>
+                                                </div>
+                                                <div class="contact-phone">
+                                                    <template lwc:if={contact.Phone}>
+                                                        <span>{contact.Phone}</span>
+                                                    </template>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </template>
+                                    <template lwc:else>
+                                        <div class="no-contacts">
+                                            <lightning-icon icon-name="utility:info" size="x-small"></lightning-icon>
+                                            <span>No contacts associated with this account.</span>
+                                        </div>
+                                    </template>
+                                </div>
+                            </template>
+
+                        </div>
+                    </template>
+                </div>
+
+                <!-- See More Button -->
+                <template lwc:if={hasMore}>
+                    <div class="see-more-container">
+                        <lightning-button
+                            label={seeMoreLabel}
+                            variant="neutral"
+                            icon-name="utility:down"
+                            icon-position="right"
+                            onclick={handleSeeMore}
+                            disabled={isLoadingMore}>
+                        </lightning-button>
+                    </div>
+                </template>
+
+                <!-- Record Count -->
+                <div class="record-count">
+                    Showing {accounts.length} of {totalCount} accounts
+                </div>
+
+            </template>
+
+            <!-- Empty State -->
+            <template lwc:else>
+                <template lwc:if={isLoading}>
+                </template>
+                <template lwc:else>
+                    <div class="empty-state">
+                        <lightning-icon icon-name="standard:account" size="large"></lightning-icon>
+                        <p class="empty-title">No Accounts Found</p>
+                        <p class="empty-sub">There are no accounts to display.</p>
+                    </div>
+                </template>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

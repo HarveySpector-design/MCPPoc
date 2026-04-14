@@ -1,0 +1,201 @@
+/* ===== Account List Container ===== */
+.account-list {
+    border: 1px solid #dddbda;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    margin-top: 0.5rem;
+}
+
+/* ===== Account Item (wrapper for row + contacts) ===== */
+.account-item {
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.account-item:last-child {
+    border-bottom: none;
+}
+
+/* ===== Account Row ===== */
+.account-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    background-color: #ffffff;
+    transition: background-color 0.15s ease;
+    user-select: none;
+}
+
+.account-row:hover {
+    background-color: #f3f2f2;
+}
+
+.account-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.account-avatar {
+    flex-shrink: 0;
+}
+
+.account-details {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.account-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #0070d2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.account-sub {
+    font-size: 0.75rem;
+    color: #706e6b;
+    margin-top: 0.1rem;
+}
+
+.account-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.contact-count {
+    font-size: 0.75rem;
+    color: #706e6b;
+    background-color: #f3f2f2;
+    padding: 0.1rem 0.5rem;
+    border-radius: 1rem;
+    white-space: nowrap;
+}
+
+.chevron-icon {
+    transition: transform 0.2s ease;
+}
+
+/* ===== Contacts Panel ===== */
+.contact-panel {
+    background-color: #f8f7f7;
+    border-top: 1px solid #e5e5e5;
+    padding: 0.5rem 1rem 0.75rem 3rem;
+}
+
+.contact-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.5rem 0 0.375rem;
+    border-bottom: 1px solid #e5e5e5;
+    margin-bottom: 0.375rem;
+}
+
+.contact-panel-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #706e6b;
+}
+
+.contact-row {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.375rem 0;
+    border-bottom: 1px solid #efefef;
+}
+
+.contact-row:last-child {
+    border-bottom: none;
+}
+
+.contact-avatar {
+    flex-shrink: 0;
+    opacity: 0.7;
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-name {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #181818;
+}
+
+.contact-meta {
+    font-size: 0.75rem;
+    color: #706e6b;
+    margin-top: 0.05rem;
+}
+
+.contact-phone {
+    font-size: 0.75rem;
+    color: #706e6b;
+    flex-shrink: 0;
+}
+
+.no-contacts {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    color: #706e6b;
+    font-size: 0.8125rem;
+    font-style: italic;
+    padding: 0.5rem 0;
+}
+
+/* ===== See More ===== */
+.see-more-container {
+    display: flex;
+    justify-content: center;
+    padding: 1rem 0 0.25rem;
+}
+
+/* ===== Record Count ===== */
+.record-count {
+    text-align: center;
+    font-size: 0.75rem;
+    color: #706e6b;
+    padding-top: 0.5rem;
+}
+
+/* ===== Spinner ===== */
+.spinner-container {
+    position: relative;
+    height: 6rem;
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: #706e6b;
+}
+
+.empty-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #444;
+    margin: 0.75rem 0 0.25rem;
+}
+
+.empty-sub {
+    font-size: 0.875rem;
+    margin: 0;
+}
